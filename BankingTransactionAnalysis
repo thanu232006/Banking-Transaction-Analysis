@@ -1,0 +1,67 @@
+CREATE TABLE customers(customer_id int AUTO_INCREMENT PRIMARY KEY, name varchar(100), email varchar(100), city varchar(50), account_type varchar(20), account_balance decimal(10,2));
+
+select*from customers;
+
+CREATE TABLE transactions(transaction_id INT AUTO_INCREMENT PRIMARY KEY, customer_id int, amount decimal(10,2), transaction_type varchar(10), transaction_mode varchar(20), transaction_date datetime DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY(customer_id) REFERENCES customers(customer_id));
+
+select*from transactions;
+
+INSERT INTO customers (name, email, city, account_type, account_balance) VALUES
+('Alice', 'alice@gmail.com', 'Hyderabad', 'Savings', 2500.00),
+('Bob', 'bob@gmail.com', 'Delhi', 'Current', 1200.00),
+('Charlie', 'charlie@gmail.com', 'Mumbai', 'Savings', 3000.00),
+('David', 'david@gmail.com', 'Chennai', 'Current', 1800.00),
+('Anjali', 'anjali@gmail.com', 'Bangalore', 'Savings', 4000.00),
+('Arjun', 'arjun@gmail.com', 'Hyderabad', 'Current', 2200.00),
+('Meena', 'meena@gmail.com', 'Delhi', 'Savings', 900.00),
+('Rahul', 'rahul@gmail.com', 'Mumbai', 'Current', 3500.00),
+('Sneha', 'sneha@gmail.com', 'Chennai', 'Savings', 2700.00),
+('Kiran', 'kiran@gmail.com', 'Bangalore', 'Current', 1500.00);
+
+INSERT INTO transactions (customer_id, amount, transaction_type, transaction_mode, transaction_date) VALUES
+(1, 1000, 'credit', 'UPI', '2026-04-01 10:00:00'),
+(1, -200, 'debit', 'ATM', '2026-04-02 12:00:00'),
+(2, -500, 'debit', 'NEFT', '2026-04-03 09:30:00'),
+(3, 1500, 'credit', 'IMPS', '2026-04-04 11:15:00'),
+(4, -300, 'debit', 'UPI', '2026-04-05 14:20:00'),
+(5, 2000, 'credit', 'ATM', '2026-04-06 16:45:00'),
+(6, -700, 'debit', 'NEFT', '2026-04-07 18:00:00'),
+(7, 800, 'credit', 'IMPS', '2026-04-08 08:10:00'),
+(8, -400, 'debit', 'UPI', '2026-04-08 19:00:00'),
+(9, 1200, 'credit', 'ATM', '2026-04-09 07:50:00');
+
+select *from customers;
+
+select *from transactions;
+
+select customer_id,name from customers where account_balance>1500;
+
+select *from transactions  order by transaction_date desc;
+
+SELECT DISTINCT transaction_mode from transactions;
+
+SELECT * FROM transactions order by amount DESC LIMIT 5;
+
+SELECT * FROM customers where name LIKE 'A%';
+
+select customer_id, SUM(amount) AS total_amount from transactions GROUP BY customer_id;
+
+select customer_id, SUM(amount) as total_amount FROM transactions GROUP BY customer_id HAVING SUM(amount) > 2000;
+
+SELECT c.name, t.amount, t.transaction_type from customers c join transactions t ON c.customer_id=t.customer_id;
+
+SELECT customer_id, amount, SUM(amount) over (PARTITION BY customer_id ORDER BY transaction_date) AS running_total FROM transactions;
+
+SELECT name, account_balance, DENSE_RANK() over (ORDER BY account_balance DESC) as balance_rank FROM customers;SELECT customer_id 
+FROM transactions GROUP BY customer_id HAVING AVG(amount) >
+(SELECT AVG(amount) FROM transactions);
+
+
+
+
+
+
+
+
+
+
